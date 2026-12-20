@@ -1,6 +1,6 @@
 # k-geometry-hull
 
-K1823 · 凸包计算 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1823 · 凸包计算 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Andrew 单调链二维凸包算法，精确整数叉积剔除内点与凹点，计算凸包顶点数与两倍面积，拒绝共线或不足三点退化输入。
 
@@ -11,7 +11,7 @@ Andrew 单调链二维凸包算法，精确整数叉积剔除内点与凹点，�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import geometry_hull;`：
 
 ```sh
-k add kense-labs/k-geometry-hull --version "^0.1.0"
+k add kense-labs/k-geometry-hull --version "^0.1.1"
 k lock
 k audit
 ```

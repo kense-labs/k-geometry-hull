@@ -1,4 +1,4 @@
-namespace core;
+namespace geometry_hull_core;
 
 import std;
 

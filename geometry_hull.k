@@ -1,7 +1,7 @@
 namespace geometry_hull;
 
 import std;
-import .internal.core;
+import .internal.geometry_hull_core;
 
 struct PointSet {
     n:  i64     = 0,
@@ -29,13 +29,13 @@ fn convex_hull(pts: PointSet&) -> HullResult {
     var sx: i64[16] = [0; 16];
     var sy: i64[16] = [0; 16];
     for i in 0..pts.n { sx[i] = pts.xs[i]; sy[i] = pts.ys[i]; }
-    core::sort_pts(sx[..], sy[..], pts.n);
+    geometry_hull_core::sort_pts(sx[..], sy[..], pts.n);
 
     var hx: i64[32] = [0; 32];
     var hy: i64[32] = [0; 32];
     var k:  i64     = 0;
     for i in 0..pts.n {
-        while k >= 2 && core::cross(hx[k - 2], hy[k - 2], hx[k - 1], hy[k - 1], sx[i], sy[i]) <= 0 {
+        while k >= 2 && geometry_hull_core::cross(hx[k - 2], hy[k - 2], hx[k - 1], hy[k - 1], sx[i], sy[i]) <= 0 {
             k -= 1;
         }
         hx[k] = sx[i]; hy[k] = sy[i]; k += 1;
@@ -43,7 +43,7 @@ fn convex_hull(pts: PointSet&) -> HullResult {
     let t = k + 1;
     var i = pts.n - 2;
     while i >= 0 {
-        while k >= t && core::cross(hx[k - 2], hy[k - 2], hx[k - 1], hy[k - 1], sx[i], sy[i]) <= 0 {
+        while k >= t && geometry_hull_core::cross(hx[k - 2], hy[k - 2], hx[k - 1], hy[k - 1], sx[i], sy[i]) <= 0 {
             k -= 1;
         }
         hx[k] = sx[i]; hy[k] = sy[i]; k += 1;
